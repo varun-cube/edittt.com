@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services | TEJU 🪐</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+body {
+    background-color: #16130b;
+    color: #eae1d4;
+    -webkit-font-smoothing: antialiased;
+}
+.film-grain {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+}
+.vignette {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.4) 100%);
+}
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+    vertical-align: middle;
+}
+#mobile-menu { display: none; }
+#mobile-menu.open { display: flex; }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#d4af37","error": "#ffb4ab","outline": "#99907c",
+            "on-secondary": "#303221","on-tertiary": "#082b72","on-primary": "#3c2f00",
+            "surface-dim": "#16130b","surface-container-low": "#1f1b13","primary-fixed-dim": "#e9c349",
+            "inverse-surface": "#eae1d4","background": "#16130b","surface-container-lowest": "#110e07",
+            "surface-tint": "#e9c349","tertiary-container": "#97b0ff","surface-container": "#231f17",
+            "on-error": "#690005","on-surface": "#eae1d4","surface-bright": "#3d392f",
+            "primary-fixed": "#ffe088","surface": "#16130b","on-primary-fixed": "#241a00",
+            "tertiary": "#bfcdff","secondary-container": "#494a38","on-error-container": "#ffdad6",
+            "on-secondary-container": "#b9baa3","secondary-fixed": "#e4e4cc","error-container": "#93000a",
+            "surface-variant": "#38342b","on-surface-variant": "#d0c5af","inverse-primary": "#735c00",
+            "on-background": "#eae1d4","inverse-on-surface": "#343027","primary": "#f2ca50",
+            "outline-variant": "#4d4635","on-primary-container": "#554300","surface-container-high": "#2d2a21",
+            "secondary-fixed-dim": "#c8c8b0","surface-container-highest": "#38342b","secondary": "#c8c8b0"
+          },
+          "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
+          "spacing": {"unit": "8px","margin-desktop": "80px","margin-mobile": "24px","gutter": "24px","container-max": "1440px"},
+          "fontFamily": {
+            "display-lg": ["Playfair Display"],"headline-sm": ["Playfair Display"],
+            "display-lg-mobile": ["Playfair Display"],"label-caps": ["Montserrat"],
+            "body-lg": ["Montserrat"],"headline-md": ["Playfair Display"],"body-md": ["Montserrat"]
+          },
+          "fontSize": {
+            "display-lg": ["84px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-sm": ["24px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+            "display-lg-mobile": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+            "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "1.8", "letterSpacing": "0.01em", "fontWeight": "300"}],
+            "headline-md": ["42px", {"lineHeight": "1.3", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+</script>
+</head>
+<body class="font-body-md text-on-background">
+<div class="film-grain"></div>
+<div class="vignette"></div>
+
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-background/40 backdrop-blur-xl">
+  <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+    <a href="index.html" class="font-display-lg-mobile text-headline-sm text-primary tracking-tighter">TEJU 🪐</a>
+    <div class="hidden md:flex gap-10 items-center">
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="index.html">Home</a>
+      <a class="font-label-caps text-label-caps text-primary font-bold after:content-['🪐'] after:block after:text-[10px] after:text-center" href="services.html">Services</a>
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="portfolio.html">Portfolio</a>
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="packages.html">Packages</a>
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="contact.html">Contact</a>
+    </div>
+    <button class="md:hidden text-primary" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+  <div id="mobile-menu" class="md:hidden flex-col px-margin-mobile pb-6 gap-4 bg-background/95 backdrop-blur-xl border-t border-outline-variant/20">
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="index.html">Home</a>
+    <a class="font-label-caps text-label-caps text-primary py-2 block" href="services.html">Services</a>
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="portfolio.html">Portfolio</a>
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="packages.html">Packages</a>
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<header class="pt-40 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+  <span class="font-label-caps text-label-caps text-primary block mb-4">CRAFTING THE VISION</span>
+  <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8">Cinematic Services</h1>
+  <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto opacity-80">
+    A boutique approach to visual storytelling. We don't just record events; we weave narratives with the precision of high-end cinema and the intimacy of a private screening.
+  </p>
+</header>
+
+<!-- Services Bento Grid -->
+<main class="pb-40 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+    <!-- Instagram Wedding Edit - Large Feature -->
+    <div class="md:col-span-8 group">
+      <div class="aspect-video overflow-hidden relative bg-surface-container-lowest">
+        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlKKmd1ea8kJPsBk4HWb5vCvgH49BKS3BVYVOZa1zNXycq6ZRxby6iIRE78KgWzLZgDNTsoUTgZw-FcqOhcaqPTU1yo2G1uxr_zbSpWXahp2L9K8XfTUeiCfgPsnRR8co8hlmkTGLFTo4YxVkwnuGcy7fiBzkwynknkZe0dOoxf7HMtYlxW0eiTgJX-Zcb2R_V-iPXqalY1vlWgZF1hlzqF28f_AVIMk63O7a1TFQiCXzkBYZK8nyFAU3YJ_UWbpi1APnMfuRcQy2U" alt="Bride jewelry golden hour close-up"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+        <div class="absolute bottom-8 left-8 right-8 flex justify-between items-end">
+          <div>
+            <h3 class="font-headline-md text-headline-sm md:text-headline-md text-primary mb-2">Instagram Wedding Edit</h3>
+            <p class="font-body-md text-on-surface-variant max-w-md">The modern heirloom. 60-second high-impact reels designed for the social canvas.</p>
+          </div>
+          <a href="https://wa.me/919081626519" target="_blank" rel="noopener" class="hidden md:block bg-primary text-on-primary px-8 py-3 font-label-caps text-label-caps hover:bg-transparent hover:text-primary border border-primary transition-all duration-300" data-wa-msg="Hi TEJU! I'm interested in your Instagram Wedding Edit service (60-second cinematic reel). Can you share details and pricing?">Book This Service</a>
+        </div>
+      </div>
+      <div class="md:hidden mt-4">
+        <a href="https://wa.me/919081626519" target="_blank" rel="noopener" class="w-full block text-center bg-primary text-on-primary py-4 font-label-caps text-label-caps" data-wa-msg="Hi TEJU! I'm interested in your Instagram Wedding Edit service (60-second cinematic reel). Can you share details and pricing?">Book This Service</a>
+      </div>
+    </div>
+    <!-- Wedding Highlights -->
+    <div class="md:col-span-4 group">
+      <div class="h-full aspect-[3/4] overflow-hidden relative bg-surface-container-lowest">
+        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8uHv2dtVmPYWTduS5A_RTy_h5k2Zh127d-jh6awxF_ci-p6_S0LBv3rAFpEYkkqNHWztC6dQPbAItLRY3NCJuFcMlCxg0QJZ9bXetWn83XVleDVinzMYPSFpC4n-J_DPYH4pKzU7sWspWxSQcPKV_IbfIei9VflqqmSoYc4JgJvJKXltSlMCr1FZcTnptV_jcn9I9fu6gDE6CTukjV67gksCaf2yGeZiqIFsmGAw8-dAdQ5kYYEVVtMr_HYVt4YAZoGifj2BYxWZh" alt="Couple silhouette in film noir style"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-70"></div>
+        <div class="absolute bottom-8 left-8 right-8">
+          <h3 class="font-headline-md text-headline-sm text-primary mb-2">Wedding Highlights</h3>
+          <p class="font-body-md text-on-surface-variant mb-6">A 3-5 minute masterpiece capturing the raw emotion and rhythm of your day.</p>
+          <a href="https://wa.me/919081626519" target="_blank" rel="noopener" class="w-full block text-center bg-primary text-on-primary py-3 font-label-caps text-label-caps hover:bg-transparent hover:text-primary border border-primary transition-all duration-300" data-wa-msg="Hi TEJU! I'm interested in your Wedding Highlights service (3-5 min cinematic film). Can you share details and pricing?">Book Now</a>
+        </div>
+      </div>
+    </div>
+    <!-- Pre-Wedding Shoots -->
+    <div class="md:col-span-6 group">
+      <div class="aspect-video overflow-hidden relative bg-surface-container-lowest">
+        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAph_Jr3x8deSZzElV7uFNFLC19r_Vm9TZoKnnIkZoeahmEsLEX1decLfuv6lXiOmg94CRy1dwrhQxxCN_YdrcBLi85HVU2E2lywRwUqmiYzykMC70Pwvidva1W9jXhxSHUqZLG2q42aIeh3TIR6RqkN4QmUanxPkxxMATeZg53hHHK8-F1ggm2SEP4i6_sywmiLC0uvNCXUmy_ORhHzrmpag18heaGOF1s07aVpTLO6xiZJnuf4USjcwzeITFSUIKv5NlUB7YnvVLp" alt="Pre-wedding shoot in lavender field"/>
+        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+        <div class="absolute inset-0 flex flex-col justify-center items-center text-center p-8">
+          <h3 class="font-headline-md text-headline-sm text-primary mb-2">Pre-Wedding Shoots</h3>
+          <p class="font-body-md text-on-surface-variant mb-6 max-w-sm">Conceptual visual narratives filmed at breathtaking locations before the big day.</p>
+          <a href="portfolio.html" class="bg-primary text-on-primary px-8 py-3 font-label-caps text-label-caps hover:bg-transparent hover:text-primary border border-primary transition-all duration-300">View Gallery</a>
+        </div>
+      </div>
+    </div>
+    <!-- Full Wedding Films -->
+    <div class="md:col-span-6 group">
+      <div class="aspect-video overflow-hidden relative bg-surface-container-lowest">
+        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlKnHM-EYyzzoWclP-6wR4Qm5wPnGR8bdfW03H1duIlqeMBV4IYa-OwCK0bKXh4r8QHscTWb7pZTHa7-vfUqwhy1k-6jHBEJPN3knESVGjuX2maknJdw_ta6Wl4hQZc0FAJxv3Ctd8zdAu863akssbKhwtEnWfJxBeK1Qm_U1TouMS92_m2w5rW0th8dm6x88i_pBtfW_788wneS357VvfvEfQXlI1-nrG4U5kevdXYp8uHiF4lJXHOxCrwSjXv6RokEGZQ0h04LV6" alt="Outdoor wedding reception under fairy lights"/>
+        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+        <div class="absolute inset-0 flex flex-col justify-center items-center text-center p-8">
+          <h3 class="font-headline-md text-headline-sm text-primary mb-2">Full Wedding Films</h3>
+          <p class="font-body-md text-on-surface-variant mb-6 max-w-sm">Comprehensive multi-camera coverage weaving every vow and toast into a feature film.</p>
+          <a href="https://wa.me/919081626519" target="_blank" rel="noopener" class="bg-primary text-on-primary px-8 py-3 font-label-caps text-label-caps hover:bg-transparent hover:text-primary border border-primary transition-all duration-300" data-wa-msg="Hi TEJU! I'd like to book a Full Wedding Film with comprehensive multi-camera coverage. Can we discuss the details and check your availability?">Book Full Film</a>
+        </div>
+      </div>
+    </div>
+    <!-- Birthday Cinematic -->
+    <div class="md:col-span-4 group">
+      <div class="aspect-square overflow-hidden relative bg-surface-container-lowest">
+        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv3icTvgj5OpCRNby4IVrtCiPYnyquym5F9NmhAIIdFk--La-BdBVDEE1XKepBXpF4luppq0pWTaMkqv9EiHBwBqMTdxuYm5frxwRN_4V0xcCxwHz94jKp0doLFr3ae7fwzDvXhm8axHc-u5HVhPl5cPXXNVPETtxnAcuw3XgJbL89hvBD22erppdoc3Yu67hpxZygV-U6vPSSB0rYUoBn8ZweopivH5iVte17ePQe9kDG1xwTRiCTQ4VmFUsQBRT304sg2SYs4RO3" alt="Birthday celebration close-up"/>
+        <div class="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-background to-transparent">
+          <h3 class="font-headline-sm text-primary mb-1">Birthday Cinematic</h3>
+          <p class="font-body-md text-on-surface-variant mb-4">Life's milestones, rendered with cinematic grace.</p>
+          <a class="font-label-caps text-label-caps text-primary flex items-center gap-2" href="https://wa.me/919081626519" target="_blank" rel="noopener" data-wa-msg="Hi TEJU! I'm interested in your Birthday Cinematic service. Can you share details and pricing?">INQUIRE <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+        </div>
+      </div>
+    </div>
+    <!-- Event Videography -->
+    <div class="md:col-span-8 group">
+      <div class="aspect-video md:aspect-auto md:h-full overflow-hidden relative bg-surface-container-lowest">
+        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUGFlRIfz3mZTpLrgYBgjhCWcLvfaFoLTwYyqCPYaxp5uDEEBuoqYgS-WWZ35NjY7bH2sLJPTE_Y15QKNC6nFNavhPPO8eWAv4PAIRgN9dDafQ749QcaFJRxG0CquK79ca0ypejINd54SpiG5q-OxVnxbGU-1Er3brwLHOBWoKmWNWoSQcnl_kOtmbljH3uB8_Ul4nOy5fjqa_A-cWhDSqjL_0gOlkUnwOnQGFOmnCMT4G3beeStAyEv0kXG01fa3JAETVxKado3d_" alt="Corporate gala event"/>
+        <div class="absolute inset-0 bg-gradient-to-r from-background to-transparent opacity-80"></div>
+        <div class="absolute inset-y-0 left-0 w-1/2 p-12 flex flex-col justify-center">
+          <h3 class="font-headline-md text-primary mb-2">Event Videography</h3>
+          <p class="font-body-md text-on-surface-variant mb-8">From corporate galas to exclusive fashion showcases, we document the atmosphere with a refined lens.</p>
+          <div>
+            <a href="https://wa.me/919081626519" target="_blank" rel="noopener" class="inline-block bg-primary text-on-primary px-8 py-3 font-label-caps text-label-caps hover:bg-transparent hover:text-primary border border-primary transition-all duration-300" data-wa-msg="Hi TEJU! I'm interested in your Event Videography services (corporate gala / fashion showcase / private event). Can you share details and availability?">Book Event</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- The Cinematic Difference Section -->
+<section class="py-40 bg-surface-container-lowest relative overflow-hidden">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-20 items-center">
+    <div>
+      <h2 class="font-display-lg text-display-lg-mobile md:text-headline-md text-on-surface mb-8">The Cinematic <span class="text-primary">Difference</span></h2>
+      <div class="space-y-8">
+        <div class="flex gap-6">
+          <span class="material-symbols-outlined text-primary text-4xl">movie_filter</span>
+          <div>
+            <h4 class="font-label-caps text-label-caps text-on-surface mb-2 tracking-widest">ADVANCED COLOR GRADING</h4>
+            <p class="text-on-surface-variant font-body-md">We use industry-standard LUTs and bespoke color balancing to achieve our signature warm-gold, cinematic look.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <span class="material-symbols-outlined text-primary text-4xl">slow_motion_video</span>
+          <div>
+            <h4 class="font-label-caps text-label-caps text-on-surface mb-2 tracking-widest">EMOTIVE SOUND DESIGN</h4>
+            <p class="text-on-surface-variant font-body-md">Licensed cinematic scores layered with clean ambient recordings and crisp dialogue for full immersion.</p>
+          </div>
+        </div>
+        <div class="flex gap-6">
+          <span class="material-symbols-outlined text-primary text-4xl">auto_videocam</span>
+          <div>
+            <h4 class="font-label-caps text-label-caps text-on-surface mb-2 tracking-widest">4K RED RAW DELIVERY</h4>
+            <p class="text-on-surface-variant font-body-md">Filmed on cinema-grade sensors to ensure your memories are preserved in the highest fidelity available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="aspect-[4/5] border-primary/20 border-2 p-4">
+        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM7wwzJYSn8w-D87yDH9EFvM552ZZ1FhwIw9-GJq024fR03MnSgP7wi_Mw6J3zD4Oo7LnZLW5cFHAwg2lC_1Bs76OUkPOTT2wMDtjbJSsnPILbTxvzgmfhY7xJ8L3SHDn3O-c6VksvWI-K_Z03UG4lfA47_FqmMEdBawsxc9IU3em7JPdkg6bfTg6X_sgD4EdqywweLWN-hlTA-soPBMvmgibTmcxnhzdU71nfzvy58QPNd2Rz5QIYUn2g9FYUGoj_-C1GEwMaRybD" alt="Cinema camera close-up"/>
+      </div>
+      <div class="absolute -bottom-10 -right-10 bg-primary p-10 hidden md:block">
+        <span class="font-display-lg text-headline-md text-on-primary">10+</span>
+        <p class="font-label-caps text-[10px] text-on-primary tracking-[0.3em]">YEARS OF STORYTELLING</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-40 text-center px-margin-mobile">
+  <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-12">Ready for your <span class="text-primary italic">Close-Up?</span></h2>
+  <a class="inline-block bg-primary text-on-primary px-16 py-6 font-label-caps text-label-caps text-lg hover:bg-transparent hover:text-primary border-2 border-primary transition-all duration-500" href="https://wa.me/919081626519" target="_blank" rel="noopener" data-wa-msg="Hi TEJU! I'd love to create something cinematic together. Can we schedule a call to discuss your services?">START THE CONVERSATION</a>
+</section>
+
+<!-- Footer -->
+<footer class="relative w-full bottom-0 border-t border-outline-variant/30 bg-background">
+  <div class="flex flex-col items-center justify-center py-20 px-margin-mobile md:px-margin-desktop text-center max-w-container-max mx-auto">
+    <a href="index.html" class="font-display-lg-mobile text-headline-sm text-primary mb-8 tracking-tighter">TEJU 🪐</a>
+    <div class="flex gap-8 mb-12">
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Instagram</a>
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">YouTube</a>
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+    </div>
+    <p class="font-body-lg text-body-lg text-on-surface-variant opacity-50">© 2024 TEJU Cinematography. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Mobile Bottom Nav -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-background/80 backdrop-blur-lg flex justify-around py-4 z-50">
+  <a class="text-on-surface-variant flex flex-col items-center gap-1" href="index.html">
+    <span class="material-symbols-outlined">home</span>
+    <span class="text-[10px] font-label-caps">Home</span>
+  </a>
+  <a class="text-primary flex flex-col items-center gap-1" href="services.html">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">movie_filter</span>
+    <span class="text-[10px] font-label-caps">Services</span>
+  </a>
+  <a class="text-on-surface-variant flex flex-col items-center gap-1" href="portfolio.html">
+    <span class="material-symbols-outlined">auto_videocam</span>
+    <span class="text-[10px] font-label-caps">Portfolio</span>
+  </a>
+  <a class="text-on-surface-variant flex flex-col items-center gap-1" href="contact.html">
+    <span class="material-symbols-outlined">mail</span>
+    <span class="text-[10px] font-label-caps">Contact</span>
+  </a>
+</div>
+<a class="fixed bottom-8 right-8 z-[100] w-16 h-16 rounded-full flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300" style="background:#25D366;box-shadow:0 0 28px rgba(37,211,102,0.4)" href="https://wa.me/919081626519" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-wa-msg="Hi TEJU! I'd like to enquire about your services.">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="30" height="30"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+<script src="js/transitions.js"></script>
+</body></html>

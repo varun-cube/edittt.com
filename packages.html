@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Packages | TEJU 🪐</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+.film-grain {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.vignette {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 150%);
+}
+.warm-gold-glow:hover {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+}
+#mobile-menu { display: none; }
+#mobile-menu.open { display: flex; }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#d4af37","error": "#ffb4ab","outline": "#99907c",
+            "on-secondary": "#303221","on-tertiary": "#082b72","on-primary": "#3c2f00",
+            "surface-dim": "#16130b","surface-container-low": "#1f1b13","primary-fixed-dim": "#e9c349",
+            "inverse-surface": "#eae1d4","background": "#16130b","surface-container-lowest": "#110e07",
+            "surface-tint": "#e9c349","tertiary-container": "#97b0ff","surface-container": "#231f17",
+            "on-error": "#690005","on-surface": "#eae1d4","surface-bright": "#3d392f",
+            "primary-fixed": "#ffe088","surface": "#16130b","on-primary-fixed": "#241a00",
+            "tertiary": "#bfcdff","secondary-container": "#494a38","on-error-container": "#ffdad6",
+            "on-secondary-container": "#b9baa3","secondary-fixed": "#e4e4cc","error-container": "#93000a",
+            "surface-variant": "#38342b","on-surface-variant": "#d0c5af","inverse-primary": "#735c00",
+            "on-background": "#eae1d4","inverse-on-surface": "#343027","primary": "#f2ca50",
+            "outline-variant": "#4d4635","on-primary-container": "#554300","surface-container-high": "#2d2a21",
+            "secondary-fixed-dim": "#c8c8b0","surface-container-highest": "#38342b","secondary": "#c8c8b0"
+          },
+          "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
+          "spacing": {"unit": "8px","margin-desktop": "80px","margin-mobile": "24px","gutter": "24px","container-max": "1440px"},
+          "fontFamily": {
+            "display-lg": ["Playfair Display"],"headline-sm": ["Playfair Display"],
+            "display-lg-mobile": ["Playfair Display"],"label-caps": ["Montserrat"],
+            "body-lg": ["Montserrat"],"headline-md": ["Playfair Display"],"body-md": ["Montserrat"]
+          },
+          "fontSize": {
+            "display-lg": ["84px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-sm": ["24px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+            "display-lg-mobile": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+            "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "1.8", "letterSpacing": "0.01em", "fontWeight": "300"}],
+            "headline-md": ["42px", {"lineHeight": "1.3", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+</script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<div class="film-grain"></div>
+<div class="vignette"></div>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/40 backdrop-blur-xl">
+  <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+    <a href="index.html" class="font-display-lg-mobile text-headline-sm text-primary tracking-tighter">TEJU 🪐</a>
+    <div class="hidden md:flex gap-10">
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="index.html">Home</a>
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="services.html">Services</a>
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="portfolio.html">Portfolio</a>
+      <a class="font-label-caps text-label-caps text-primary font-bold after:content-['🪐'] after:block after:text-[10px] after:text-center" href="packages.html">Packages</a>
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="contact.html">Contact</a>
+    </div>
+    <button class="md:hidden text-primary" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+  <div id="mobile-menu" class="md:hidden flex-col px-margin-mobile pb-6 gap-4 bg-background/95 backdrop-blur-xl border-t border-outline-variant/20">
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="index.html">Home</a>
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="services.html">Services</a>
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="portfolio.html">Portfolio</a>
+    <a class="font-label-caps text-label-caps text-primary py-2 block" href="packages.html">Packages</a>
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<main class="pt-40 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+  <!-- Header Section -->
+  <header class="mb-24 text-center md:text-left max-w-4xl">
+    <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] mb-4 block">INVESTMENT</span>
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8 leading-tight">Preserving your <br/><span class="italic text-primary/80">cinematic legacy.</span></h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Crafting timeless visual narratives through high-end equipment and an intimate storytelling approach. Each collection is tailored to capture the soul of your special moments.</p>
+  </header>
+
+  <!-- Pricing Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+    <!-- Essential Collection -->
+    <div class="group bg-surface-container-low border border-outline-variant/30 p-10 flex flex-col h-full transition-all duration-500 hover:-translate-y-2 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-outline-variant/20 to-transparent"></div>
+      <div class="mb-12">
+        <h3 class="font-headline-sm text-headline-sm mb-2">Essential</h3>
+        <p class="font-label-caps text-label-caps text-on-surface-variant mb-6 uppercase tracking-widest">The Core Story</p>
+        <div class="flex items-baseline gap-1 text-primary">
+          <span class="text-xl">$</span>
+          <span class="text-5xl font-display-lg">2,800</span>
+        </div>
+      </div>
+      <ul class="space-y-6 mb-16 flex-grow">
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">6 Hours Coverage</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">4-5 Minute Highlight Film</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">Single Cinematographer</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">4K Digital Delivery</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">Drone Footage (Add-on)</span>
+        </li>
+      </ul>
+      <a href="https://wa.me/919081626519" target="_blank" rel="noopener" class="w-full block text-center py-4 bg-transparent border border-primary text-primary font-label-caps text-label-caps tracking-widest hover:bg-primary/10 transition-all duration-300" data-wa-msg="Hi TEJU! I'd like to book the Essential Collection ($2,800) - 6 Hours Coverage + 4-5 Min Highlight Film + Single Cinematographer. Please check your availability!">BOOK COLLECTION</a>
+    </div>
+
+    <!-- Premium Collection (Highlighted) -->
+    <div class="group bg-surface-container-high border-2 border-primary-container p-10 flex flex-col h-full transition-all duration-500 hover:-translate-y-4 shadow-2xl relative">
+      <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary-container text-on-primary px-6 py-1 font-label-caps text-[10px] tracking-widest">MOST POPULAR</div>
+      <div class="mb-12">
+        <h3 class="font-headline-sm text-headline-sm mb-2">Premium</h3>
+        <p class="font-label-caps text-label-caps text-primary mb-6 uppercase tracking-widest">Cinematic Depth</p>
+        <div class="flex items-baseline gap-1 text-primary">
+          <span class="text-xl">$</span>
+          <span class="text-5xl font-display-lg">4,500</span>
+        </div>
+      </div>
+      <ul class="space-y-6 mb-16 flex-grow">
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1" style="font-variation-settings: 'FILL' 1;">check</span>
+          <span class="font-body-md text-on-surface">10 Hours Coverage</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1" style="font-variation-settings: 'FILL' 1;">check</span>
+          <span class="font-body-md text-on-surface font-semibold">8-10 Minute Cinematic Feature</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1" style="font-variation-settings: 'FILL' 1;">check</span>
+          <span class="font-body-md text-on-surface">Two Cinematographers</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1" style="font-variation-settings: 'FILL' 1;">check</span>
+          <span class="font-body-md text-on-surface">Full Ceremony Film</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1" style="font-variation-settings: 'FILL' 1;">check</span>
+          <span class="font-body-md text-on-surface">Cinema-grade Color Correction</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1" style="font-variation-settings: 'FILL' 1;">check</span>
+          <span class="font-body-md text-on-surface">Licensed Soundtrack Selection</span>
+        </li>
+      </ul>
+      <a href="https://wa.me/919081626519" target="_blank" rel="noopener" class="w-full block text-center py-4 bg-primary text-on-primary font-label-caps text-label-caps tracking-widest hover:brightness-110 transition-all duration-300 shadow-[0_0_15px_rgba(242,202,80,0.2)]" data-wa-msg="Hi TEJU! I'd like to book the Premium Collection ($4,500) - 10 Hours + 8-10 Min Cinematic Feature + Two Cinematographers + Full Ceremony Film. Please check your availability!">BOOK COLLECTION</a>
+    </div>
+
+    <!-- Signature Collection -->
+    <div class="group bg-surface-container-low border border-outline-variant/30 p-10 flex flex-col h-full transition-all duration-500 hover:-translate-y-2 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-r from-transparent via-outline-variant/20 to-transparent"></div>
+      <div class="mb-12">
+        <h3 class="font-headline-sm text-headline-sm mb-2">Signature</h3>
+        <p class="font-label-caps text-label-caps text-on-surface-variant mb-6 uppercase tracking-widest">Masterpiece Series</p>
+        <div class="flex items-baseline gap-1 text-primary">
+          <span class="text-xl">$</span>
+          <span class="text-5xl font-display-lg">7,200</span>
+        </div>
+      </div>
+      <ul class="space-y-6 mb-16 flex-grow">
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">Unlimited Coverage</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">15+ Minute Documentary Film</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">Three Cinematographers + Drone Operator</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">Raw Footage on SSD</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">Super 8mm Film Inclusion</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-sm mt-1">check</span>
+          <span class="font-body-md text-on-surface-variant">Social Media 'Sizzle' Teaser</span>
+        </li>
+      </ul>
+      <a href="https://wa.me/919081626519" target="_blank" rel="noopener" class="w-full block text-center py-4 bg-transparent border border-primary text-primary font-label-caps text-label-caps tracking-widest hover:bg-primary/10 transition-all duration-300" data-wa-msg="Hi TEJU! I'd like to book the Signature Collection ($7,200) - Unlimited Coverage + 15+ Min Documentary + Three Cinematographers + Drone Operator. Please check your availability!">BOOK COLLECTION</a>
+    </div>
+  </div>
+
+  <!-- Deliverables & Tech -->
+  <section class="mt-32">
+    <h2 class="font-headline-md text-headline-md mb-12 text-center">Deliverables &amp; Tech</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div class="space-y-8 bg-surface-container-lowest p-8 border-l-2 border-primary">
+        <h4 class="font-label-caps text-label-caps tracking-widest text-primary">OUR EQUIPMENT PHILOSOPHY</h4>
+        <p class="font-body-lg text-body-lg text-on-surface-variant italic">"We utilize cinema-grade RED and ARRI technology to ensure your wedding film shares the same visual pedigree as a feature motion picture."</p>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="p-4 border border-outline-variant/20">
+            <span class="block font-bold text-primary mb-1">OPTICS</span>
+            <span class="text-sm text-on-surface-variant">Leica Summicron-C Primes</span>
+          </div>
+          <div class="p-4 border border-outline-variant/20">
+            <span class="block font-bold text-primary mb-1">SENSORS</span>
+            <span class="text-sm text-on-surface-variant">8K Helium &amp; Alexa Mini</span>
+          </div>
+        </div>
+      </div>
+      <div class="space-y-6">
+        <h4 class="font-label-caps text-label-caps tracking-widest text-primary">ENHANCEMENTS</h4>
+        <div class="flex justify-between items-center border-b border-outline-variant/30 pb-4">
+          <span class="font-body-md">Additional Hour of Coverage</span>
+          <span class="font-label-caps text-primary">$350/hr</span>
+        </div>
+        <div class="flex justify-between items-center border-b border-outline-variant/30 pb-4">
+          <span class="font-body-md">Engagement 'Love Story' Session</span>
+          <span class="font-label-caps text-primary">$800</span>
+        </div>
+        <div class="flex justify-between items-center border-b border-outline-variant/30 pb-4">
+          <span class="font-body-md">Same-Day Edit Reception Reveal</span>
+          <span class="font-label-caps text-primary">$1,200</span>
+        </div>
+        <div class="flex justify-between items-center border-b border-outline-variant/30 pb-4">
+          <span class="font-body-md">Express 7-Day Edit Turnaround</span>
+          <span class="font-label-caps text-primary">$1,500</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="mt-40 text-center relative py-20 bg-surface-container-lowest overflow-hidden">
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <img class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCCUXUa6lQC8K2bbZhM_4XJN-4oPPZO0ZQ00pc59r3Yf49hoaAmYcF83pE4jgatEX5vAHO_iGlzrEA90pjJ2u-7JilLVTVl0QM77PwgEsaUHFupSB7v_UYKQ125XMf8uQMaXaFvFKAka0Osu5tvTaYLgg4IAPc-cvI3rjQdFYCBfne7GYYHnG7eWJD-RT7kTtrfLtL4-XzSvMLJXx2F5xGBFYn5eI5WlczRMMB8zny9mzpElPN7_oMMyl2pwKs0QCaRwzciC9khSqJ" alt="Cinema camera lens in dark studio"/>
+    </div>
+    <div class="relative z-10">
+      <h2 class="font-display-lg text-headline-md md:text-display-lg mb-10">Ready to begin?</h2>
+      <a href="https://wa.me/919081626519" target="_blank" rel="noopener" class="inline-block px-12 py-5 bg-primary text-on-primary font-label-caps text-label-caps tracking-[0.2em] hover:bg-primary/90 transition-all duration-300 warm-gold-glow uppercase" data-wa-msg="Hi TEJU! I'd like to check your availability and find the right package for my event. Can we schedule a quick call?">Check Availability</a>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-background border-t border-outline-variant/30">
+  <div class="flex flex-col items-center justify-center py-20 px-margin-mobile md:px-margin-desktop text-center max-w-container-max mx-auto">
+    <a href="index.html" class="font-display-lg-mobile text-headline-sm text-primary mb-8">TEJU 🪐</a>
+    <div class="flex gap-8 mb-12">
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Instagram</a>
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">YouTube</a>
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+    </div>
+    <p class="font-body-lg text-body-lg text-on-surface-variant opacity-60">© 2024 TEJU Cinematography. All rights reserved.</p>
+  </div>
+</footer>
+<a class="fixed bottom-8 right-8 z-[100] w-16 h-16 rounded-full flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300" style="background:#25D366;box-shadow:0 0 28px rgba(37,211,102,0.4)" href="https://wa.me/919081626519" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-wa-msg="Hi TEJU! I'd like to enquire about your packages.">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="30" height="30"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+<script src="js/transitions.js"></script>
+</body></html>

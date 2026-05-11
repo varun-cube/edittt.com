@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact — TEJU 🪐</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+}
+.film-grain-hero {
+    position: relative;
+}
+.film-grain-hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 2;
+}
+.vignette {
+    box-shadow: inset 0 0 150px rgba(0,0,0,0.8);
+}
+.hero-mask {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+input::placeholder, textarea::placeholder {
+    color: rgba(208, 197, 175, 0.5);
+}
+#mobile-menu { display: none; }
+#mobile-menu.open { display: flex; }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#d4af37","error": "#ffb4ab","outline": "#99907c",
+            "on-secondary": "#303221","on-tertiary": "#082b72","on-primary": "#3c2f00",
+            "surface-dim": "#16130b","surface-container-low": "#1f1b13","primary-fixed-dim": "#e9c349",
+            "inverse-surface": "#eae1d4","background": "#16130b","surface-container-lowest": "#110e07",
+            "surface-tint": "#e9c349","tertiary-container": "#97b0ff","surface-container": "#231f17",
+            "on-error": "#690005","on-surface": "#eae1d4","surface-bright": "#3d392f",
+            "primary-fixed": "#ffe088","surface": "#16130b","on-primary-fixed": "#241a00",
+            "tertiary": "#bfcdff","secondary-container": "#494a38","on-error-container": "#ffdad6",
+            "on-secondary-container": "#b9baa3","secondary-fixed": "#e4e4cc","error-container": "#93000a",
+            "surface-variant": "#38342b","on-surface-variant": "#d0c5af","inverse-primary": "#735c00",
+            "on-background": "#eae1d4","inverse-on-surface": "#343027","primary": "#f2ca50",
+            "outline-variant": "#4d4635","on-primary-container": "#554300","surface-container-high": "#2d2a21",
+            "secondary-fixed-dim": "#c8c8b0","surface-container-highest": "#38342b","secondary": "#c8c8b0"
+          },
+          "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px"},
+          "spacing": {"unit": "8px","margin-desktop": "80px","margin-mobile": "24px","gutter": "24px","container-max": "1440px"},
+          "fontFamily": {
+            "display-lg": ["Playfair Display"],"headline-sm": ["Playfair Display"],
+            "display-lg-mobile": ["Playfair Display"],"label-caps": ["Montserrat"],
+            "body-lg": ["Montserrat"],"headline-md": ["Playfair Display"],"body-md": ["Montserrat"]
+          },
+          "fontSize": {
+            "display-lg": ["84px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-sm": ["24px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+            "display-lg-mobile": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+            "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "1.8", "letterSpacing": "0.01em", "fontWeight": "300"}],
+            "headline-md": ["42px", {"lineHeight": "1.3", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+</script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary/30 font-body-md overflow-x-hidden">
+
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-background/40 backdrop-blur-xl">
+  <nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+    <a href="index.html" class="font-display-lg-mobile text-headline-sm text-primary tracking-tighter">TEJU 🪐</a>
+    <div class="hidden md:flex items-center space-x-8">
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="index.html">Home</a>
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="services.html">Services</a>
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="portfolio.html">Portfolio</a>
+      <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="packages.html">Packages</a>
+      <a class="font-label-caps text-label-caps text-primary font-bold after:content-['🪐'] after:block after:text-[10px] after:text-center" href="contact.html">Contact</a>
+    </div>
+    <button class="md:hidden text-primary" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="md:hidden flex-col px-margin-mobile pb-6 gap-4 bg-background/95 backdrop-blur-xl border-t border-outline-variant/20">
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="index.html">Home</a>
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="services.html">Services</a>
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="portfolio.html">Portfolio</a>
+    <a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary py-2 block" href="packages.html">Packages</a>
+    <a class="font-label-caps text-label-caps text-primary py-2 block" href="contact.html">Contact</a>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="relative h-[614px] md:h-[768px] w-full flex items-center justify-center film-grain-hero overflow-hidden">
+  <div class="absolute inset-0 z-0 vignette">
+    <img alt="Luxury Wedding Venue" class="w-full h-full object-cover hero-mask opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv7oDu99ihcuIIuOK-1UmWYaFoEXUHm1eiJ2ik3bajqipt0j8dvJw1Y_V7ad4VjJOZngP7iz6C-fgoBN1RwEkry08INo1nsrD4RulNYg3sHLSM3ImIvuTyGfdIXEIf_LTXJuOeZe_qjGkaMZE8YpgOWQBxIZ8ydNd4eXn9FyExeIa6KOZ7HrAWEi2vdCvtJuX5YDPTLERWe9RDZstJld2pHJeZDyry1uG079t6oVyxJWuef3JxJCxNV9bikMNDtbsx5EWmUOOI0qic"/>
+  </div>
+  <div class="relative z-10 text-center px-margin-mobile">
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 drop-shadow-2xl">Capture the Story</h1>
+    <p class="font-headline-sm text-headline-sm max-w-2xl mx-auto text-on-surface-variant">Let's transform your moments into timeless cinema.</p>
+  </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="relative z-20 -mt-20 px-margin-mobile md:px-margin-desktop mb-40 max-w-container-max mx-auto">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 bg-surface-container-lowest p-8 md:p-16 shadow-2xl rounded-none border border-outline-variant/10">
+    <!-- Left: Info -->
+    <div class="lg:col-span-4 space-y-12">
+      <div>
+        <h2 class="font-headline-md text-headline-md text-primary mb-6">Get in Touch</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">Ready to tell your story? Fill out the inquiry form and we'll get back to you within 24 hours to schedule a consultation.</p>
+      </div>
+      <div class="space-y-6">
+        <div class="flex items-center space-x-4 group">
+          <div class="w-12 h-12 flex items-center justify-center bg-primary/10 text-primary border border-primary/20 transition-all duration-300 group-hover:bg-primary group-hover:text-black">
+            <span class="material-symbols-outlined">mail</span>
+          </div>
+          <div>
+            <p class="font-label-caps text-label-caps text-outline">Email Us</p>
+            <p class="font-body-md text-on-surface">hello@teju.cinema</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4 group">
+          <div class="w-12 h-12 flex items-center justify-center bg-primary/10 text-primary border border-primary/20 transition-all duration-300 group-hover:bg-primary group-hover:text-black">
+            <span class="material-symbols-outlined">forum</span>
+          </div>
+          <div>
+            <p class="font-label-caps text-label-caps text-outline">Direct Chat</p>
+            <a href="https://wa.me/919081626519" target="_blank" rel="noopener" class="font-body-md text-primary font-bold hover:underline" data-wa-msg="Hi TEJU! I'd like to enquire about your cinematography services. Can we chat?">WhatsApp Direct</a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-outline-variant/20">
+        <p class="font-label-caps text-label-caps text-outline mb-6">Follow the Journey</p>
+        <div class="flex space-x-6">
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Instagram</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">YouTube</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Vimeo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="lg:col-span-8">
+      <form class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+        <div class="col-span-1">
+          <label class="font-label-caps text-label-caps text-primary mb-2 block">Name</label>
+          <input class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-primary transition-all duration-500 placeholder:opacity-30 text-on-surface font-body-md" placeholder="Your full name" type="text"/>
+        </div>
+        <div class="col-span-1">
+          <label class="font-label-caps text-label-caps text-primary mb-2 block">Event Date</label>
+          <input class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-primary transition-all duration-500 text-on-surface font-body-md" type="date"/>
+        </div>
+        <div class="col-span-1">
+          <label class="font-label-caps text-label-caps text-primary mb-2 block">Event Type</label>
+          <select class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-primary transition-all duration-500 text-on-surface font-body-md appearance-none">
+            <option class="bg-surface-container">Wedding Cinema</option>
+            <option class="bg-surface-container">Pre-Wedding Shoot</option>
+            <option class="bg-surface-container">Birthday Cinematic</option>
+            <option class="bg-surface-container">Corporate / Event</option>
+            <option class="bg-surface-container">Other Celebration</option>
+          </select>
+        </div>
+        <div class="col-span-1">
+          <label class="font-label-caps text-label-caps text-primary mb-2 block">Budget Range</label>
+          <select class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-primary transition-all duration-500 text-on-surface font-body-md appearance-none">
+            <option class="bg-surface-container">$1,000 - $3,000</option>
+            <option class="bg-surface-container">$3,000 - $5,000</option>
+            <option class="bg-surface-container">$5,000 - $10,000</option>
+            <option class="bg-surface-container">$10,000+</option>
+          </select>
+        </div>
+        <div class="col-span-full">
+          <label class="font-label-caps text-label-caps text-primary mb-2 block">The Vision</label>
+          <textarea class="w-full bg-transparent border-0 border-b border-outline-variant py-3 focus:ring-0 focus:border-primary transition-all duration-500 placeholder:opacity-30 text-on-surface font-body-md resize-none" placeholder="Tell us more about your cinematic vision..." rows="4"></textarea>
+        </div>
+        <div class="col-span-full pt-6">
+          <button class="w-full md:w-auto px-12 py-5 bg-primary-container text-on-primary font-label-caps text-label-caps tracking-widest hover:bg-transparent hover:text-primary border border-primary-container transition-all duration-300 shadow-[0_0_15px_rgba(212,175,55,0.15)] hover:shadow-[inset_0_0_10px_rgba(212,175,55,0.2)]" type="submit">
+            SUBMIT INQUIRY
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Quote Section -->
+<section class="mb-40 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+  <div class="relative flex flex-col md:flex-row items-center gap-16">
+    <div class="w-full md:w-1/2 h-[500px] overflow-hidden film-grain-hero">
+      <img alt="Camera Lens Aesthetic" class="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 hover:brightness-100 transition-all duration-1000 ease-in-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrQrHqyObkfP9IruzF7NZ7ixoe1E3AzGaZot6f_Ix9KvMGTBgoPojZ--HsZ476e6YaM5WOiWkqjZziFZaT_UrFBMG9cQg7FTKatsYrhEOWJQCes7cKCTPzA7aVDDBYcweAW2SbrfBPIhmTysKDzjeCtbpJCuuT2Nm5nT4O06Z6x9d8qAPoTadwQtvcr8LrZwqdyVWr35D-Ezx5-P6Kb3PGpVYMt5A5HyiNa8hZmW0IpFKJD5hCnx-2beNODzRHYfHIkV9Kv__8wWzF"/>
+    </div>
+    <div class="w-full md:w-1/2">
+      <h3 class="font-display-lg text-headline-md text-primary mb-6 italic">"Every frame is a heartbeat, every clip a legacy."</h3>
+      <p class="font-body-lg text-body-lg text-on-surface-variant border-l border-primary/30 pl-8">We believe that some stories deserve more than just recording; they deserve a cinematic vision that captures the raw emotion and the subtle glances that pass in a blink.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="relative w-full bottom-0 bg-background border-t border-outline-variant/30 py-20 px-margin-mobile md:px-margin-desktop text-center max-w-container-max mx-auto">
+  <div class="mb-12">
+    <a href="index.html" class="font-display-lg-mobile text-headline-sm text-primary mb-4 block">TEJU 🪐</a>
+    <div class="flex justify-center space-x-12">
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Instagram</a>
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">YouTube</a>
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+      <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+    </div>
+  </div>
+  <p class="font-body-lg text-body-lg text-on-surface-variant/50">© 2024 TEJU Cinematography. All rights reserved.</p>
+</footer>
+<a class="fixed bottom-8 right-8 z-[100] w-16 h-16 rounded-full flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300" style="background:#25D366;box-shadow:0 0 28px rgba(37,211,102,0.4)" href="https://wa.me/919081626519" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-wa-msg="Hi TEJU! I'd like to enquire about your cinematography services.">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="30" height="30"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+<script src="js/transitions.js"></script>
+</body></html>
